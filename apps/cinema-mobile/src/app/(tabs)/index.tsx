@@ -16,7 +16,7 @@ import { NewsRow } from "@/features/home/components/news-row";
 import { PromoRow } from "@/features/home/components/promo-row";
 import { SectionHeader } from "@/features/home/components/section-header";
 import { NEWS } from "@/features/home/data/news";
-import { PROMOTIONS } from "@/features/home/data/promotions";
+import { usePublicPromotions } from "@/features/promotions/hooks/use-public-promotions";
 import { useMovies } from "@/features/movie/hooks/use-movies";
 import type { MovieListItem } from "@/features/movie/types/movie.types";
 import { useAuthStore } from "@/store/auth.store";
@@ -33,6 +33,7 @@ export default function HomeScreen() {
 
   const showing = useMovies({ status: "SHOWING", limit: 10 });
   const upcoming = useMovies({ status: "UPCOMING", limit: 10 });
+  const promotions = usePublicPromotions(10);
 
   const showingMovies = useMemo(
     () => showing.data?.pages[0]?.items ?? [],
@@ -52,7 +53,11 @@ export default function HomeScreen() {
 
   const onRefresh = async () => {
     setRefreshing(true);
-    await Promise.allSettled([showing.refetch(), upcoming.refetch()]);
+    await Promise.allSettled([
+      showing.refetch(),
+      upcoming.refetch(),
+      promotions.refetch(),
+    ]);
     setRefreshing(false);
   };
 
@@ -137,10 +142,10 @@ export default function HomeScreen() {
         </View>
       ) : null}
 
-      {PROMOTIONS.length > 0 ? (
+      {promotions.data && promotions.data.length > 0 ? (
         <View style={styles.section}>
-          <SectionHeader title="Khuyến mãi & thành viên" />
-          <PromoRow promos={PROMOTIONS} />
+          <SectionHeader title="Mã giảm giá đang áp dụng" />
+          <PromoRow promos={promotions.data} />
         </View>
       ) : null}
 
