@@ -138,7 +138,7 @@ export function AdminFnbPage() {
       {error && <Notice kind="error">Không tải được danh sách: {error}</Notice>}
 
       <div className="overflow-x-auto rounded-xl border border-[#1F2937]">
-        <table className="w-full min-w-[720px] text-sm">
+        <table className="w-full min-w-180 text-sm">
           <thead className="bg-[#0B0F19] text-left text-xs uppercase tracking-wide text-[#6B7280]">
             <tr>
               <th className="px-4 py-3">Món</th>
