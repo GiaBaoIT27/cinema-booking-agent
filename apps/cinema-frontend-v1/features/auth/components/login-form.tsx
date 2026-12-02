@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertCircle, Eye, EyeOff, LoaderCircle } from "lucide-react";
@@ -118,13 +117,6 @@ export function LoginForm() {
           />
           <span className="text-[12px] text-[#9CA3AF]">Ghi nhớ đăng nhập</span>
         </label>
-
-        <Link
-          href="/forgot-password"
-          className="text-[12px] font-medium text-[#EF4444] hover:text-[#F87171]"
-        >
-          Quên mật khẩu?
-        </Link>
       </div>
 
       {/* Submit Button */}
@@ -143,19 +135,6 @@ export function LoginForm() {
         )}
       </button>
 
-      {/* Security note */}
-      <div className="mt-6 border-t border-[#1F2937] pt-5 text-center">
-        <p className="text-[11px] leading-5 text-[#6B7280]">
-          Bằng việc đăng nhập, bạn đồng ý với{" "}
-          <Link
-            href="/terms"
-            className="text-[#9CA3AF] underline underline-offset-2 hover:text-white"
-          >
-            Điều khoản sử dụng
-          </Link>{" "}
-          của chúng tôi.
-        </p>
-      </div>
     </form>
   );
 }

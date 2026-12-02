@@ -19,8 +19,8 @@ const beVietnam = Be_Vietnam_Pro({
 
 export const metadata: Metadata = {
   title: {
-    default: "Cinema - Đặt Vé Xem Phim Trực Tuyến",
-    template: "%s | Cinema",
+    default: "Cinema Star - Đặt Vé Xem Phim Trực Tuyến",
+    template: "%s | Cinema Star",
   },
   description:
     "Hệ thống đặt vé xem phim trực tuyến, xem lịch chiếu phim và ưu đãi mới nhất.",
