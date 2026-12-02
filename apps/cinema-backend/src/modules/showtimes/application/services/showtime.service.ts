@@ -1,4 +1,4 @@
-import { Injectable, Inject, Logger, ConflictException } from '@nestjs/common';
+import { Injectable, Inject, Logger } from '@nestjs/common';
 import { DataSource } from 'typeorm';
 import { Showtime } from '../../domain/entities/showtime.entity.js';
 import { ShowtimeStatus } from '../../domain/enums/showtime-status.enum.js';

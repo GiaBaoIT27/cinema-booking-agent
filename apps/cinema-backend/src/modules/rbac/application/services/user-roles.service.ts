@@ -3,7 +3,7 @@ import {
   Injectable,
   Inject,
 } from '@nestjs/common';
-import { DataSource, In } from 'typeorm';
+import { DataSource } from 'typeorm';
 import { UserRole } from '../../domain/entities/user-role.entity.js';
 import { AssignUserRoleDto } from '../dto/assign-user-role.dto.js';
 import { SyncUserRolesDto } from '../dto/sync-user-roles.dto.js';

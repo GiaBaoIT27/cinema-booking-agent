@@ -5,7 +5,6 @@ import {
   CreateDateColumn,
   ManyToOne,
   JoinColumn,
-  Relation,
 } from 'typeorm';
 import { Role } from './role.entity.js';
 import { Permission } from './permission.entity.js';

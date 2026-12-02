@@ -1,4 +1,4 @@
-import { IsEnum, IsOptional, IsString, IsInt, Min, Max } from 'class-validator';
+import { IsEnum, IsOptional, IsInt, Min, Max } from 'class-validator';
 import { Type, Transform } from 'class-transformer';
 import { PaginationDto } from '#src/common/dto/pagination.dto.js';
 import { FnbCategory } from '../../domain/enums/fnb-category.enum.js';

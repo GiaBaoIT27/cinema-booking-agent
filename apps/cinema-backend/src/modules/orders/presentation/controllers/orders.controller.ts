@@ -8,7 +8,6 @@ import {
   HttpStatus,
   ParseIntPipe,
 } from '@nestjs/common';
-import { plainToInstance } from 'class-transformer';
 
 import { OrdersService } from '../../application/services/orders.service.js';
 import { CreateOrderDto } from '../../application/dto/create-order.dto.js';
