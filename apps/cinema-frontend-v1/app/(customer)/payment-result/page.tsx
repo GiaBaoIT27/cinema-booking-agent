@@ -13,6 +13,7 @@ import {
   type PendingOrder,
 } from "@/features/booking/utils/pending-order";
 import { orderService } from "@/features/orders/services/order.service";
+import { useSeatLabels } from "@/features/orders/hooks/use-my-tickets";
 
 type SearchParams = Promise<{
   status?: string;
@@ -70,6 +71,7 @@ export default function PaymentResultPage({
   );
 
   const isPaid = order?.status === "PAID";
+  const { data: seatLabels } = useSeatLabels(order?.showtimeId, isPaid);
 
   // Thanh toán xong: dọn giỏ hàng và đơn đang chờ
   useEffect(() => {
@@ -124,6 +126,7 @@ export default function PaymentResultPage({
             orderCode={order.orderCode}
             tickets={order.tickets}
             finalAmount={order.pricing.finalAmount}
+            seatLabels={seatLabels}
           />
           <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
             <Link

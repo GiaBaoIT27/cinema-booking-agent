@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { LayoutDashboard, LogOut, User as UserIcon, Search } from "lucide-react";
+import { LayoutDashboard, LogOut, Search, Ticket } from "lucide-react";
 import { canAccessAdmin } from "@/features/admin/utils/admin-access";
 import { useAuthStore } from "@/stores/use-auth-store";
 import { useMounted } from "@/hooks/use-mounted";
@@ -99,12 +99,12 @@ export function HeaderActions() {
 
                 <div className="py-1">
                   <Link
-                    href="/profile"
+                    href="/user/tickets"
                     onClick={() => setMenuOpen(false)}
                     className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-[13px] text-[#D1D5DB] hover:bg-[#1F2937] hover:text-white transition"
                   >
-                    <UserIcon size={16} />
-                    Thông tin cá nhân
+                    <Ticket size={16} />
+                    Vé của tôi
                   </Link>
 
                   {canAccessAdmin(user) && (
