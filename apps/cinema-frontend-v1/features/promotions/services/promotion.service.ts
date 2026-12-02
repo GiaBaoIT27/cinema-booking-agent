@@ -1,5 +1,6 @@
 import { apiClient } from "@/lib/api-client";
 import type {
+  PublicPromotion,
   ValidateVoucherPayload,
   VoucherValidation,
 } from "../types/promotion.type";
@@ -16,6 +17,11 @@ export const promotionService = {
     payload: ValidateVoucherPayload,
   ): Promise<VoucherValidation> {
     return apiClient.post<VoucherValidation>(VALIDATE_VOUCHER_PATH, payload);
+  },
+
+  /** GET /promotions/public – các mã giảm giá đang áp dụng */
+  async getPublicPromotions(limit = 20): Promise<PublicPromotion[]> {
+    return apiClient.get<PublicPromotion[]>(`/promotions/public?limit=${limit}`);
   },
 };
 
