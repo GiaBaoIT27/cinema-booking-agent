@@ -14,10 +14,10 @@ export class UserSeeder {
     const userRoleRepository = dataSource.getRepository(UserRole);
 
     console.log(
-      'Khởi chạy quy trình Seeding tài khoản Quản trị viên (Admin User)...',
+      'Khởi chạy quy trình Seeding tài khoản mẫu (quản trị, nhân viên, khách hàng)...',
     );
 
-    // 1. Chuẩn bị mật khẩu băm sẵn cho Admin
+    // 1. Mật khẩu chung của mọi tài khoản mẫu
     const defaultPassword = 'Admin123@Password'; // Mật khẩu dùng để đăng nhập
     const saltRounds = 10;
     const passwordHash = await bcrypt.hash(defaultPassword, saltRounds);
@@ -45,6 +45,40 @@ export class UserSeeder {
         loyaltyPoints: 1000,
         status: UserStatus.ACTIVE || 'ACTIVE',
         targetRoleCode: RoleCode.CINEMA_MANAGER || 'CINEMA_MANAGER',
+      },
+      {
+        fullName: 'Nhân Viên Rạp Mẫu',
+        email: 'staff@cinema.com',
+        phoneNumber: '0907654321',
+        passwordHash: passwordHash,
+        dateOfBirth: new Date('2000-03-20'),
+        membershipTier: MembershipTier.MEMBER,
+        loyaltyPoints: 0,
+        status: UserStatus.ACTIVE,
+        targetRoleCode: RoleCode.CINEMA_STAFF,
+      },
+      // Hai tài khoản khách hàng: dùng thử đặt vé, và thử hai khách tranh cùng một ghế
+      {
+        fullName: 'Nguyễn Văn An',
+        email: 'khachhang1@cinema.com',
+        phoneNumber: '0912345671',
+        passwordHash: passwordHash,
+        dateOfBirth: new Date('2002-06-10'),
+        membershipTier: MembershipTier.MEMBER,
+        loyaltyPoints: 0,
+        status: UserStatus.ACTIVE,
+        targetRoleCode: RoleCode.CUSTOMER,
+      },
+      {
+        fullName: 'Trần Thị Bình',
+        email: 'khachhang2@cinema.com',
+        phoneNumber: '0912345672',
+        passwordHash: passwordHash,
+        dateOfBirth: new Date('2003-09-25'),
+        membershipTier: MembershipTier.MEMBER,
+        loyaltyPoints: 0,
+        status: UserStatus.ACTIVE,
+        targetRoleCode: RoleCode.CUSTOMER,
       },
     ];
 
@@ -89,7 +123,7 @@ export class UserSeeder {
           const newUserRole = userRoleRepository.create({
             user: existingUser,
             role: role,
-            cineplexId: null, // Super Admin không bị giới hạn bởi Cineplex cụ thể
+            cineplexId: null, // quản lý/nhân viên được gán cụm rạp trong run-seed.ts
           });
           await userRoleRepository.save(newUserRole);
           console.log(
