@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, Brackets, Not } from 'typeorm';
+import { Repository, Brackets } from 'typeorm';
 import { User } from '../../domain/entities/user.entity.js';
 import type { IUserRepository } from '../../domain/repositories/user.repository.interface.js';
 

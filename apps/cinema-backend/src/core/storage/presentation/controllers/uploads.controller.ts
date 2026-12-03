@@ -2,12 +2,9 @@ import {
   Controller,
   Post,
   UploadedFile,
-  UseGuards,
   UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { JwtAuthGuard } from '#src/common/guards/jwt-auth.guard.js';
-import { PermissionsGuard } from '#src/common/guards/permissions.guard.js';
 import { RequirePermissions } from '#src/common/decorators/permissions.decorator.js';
 import { StorageFolder } from '../../domain/enums/storage-folder.enum.js';
 import { STORAGE_UPLOAD_LIMITS } from '../../domain/constants/upload-policy.constant.js';

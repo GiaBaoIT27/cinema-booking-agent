@@ -1,7 +1,6 @@
 import {
   IsNotEmpty,
   IsEnum,
-  IsOptional,
   IsString,
   ValidateIf,
   Length,

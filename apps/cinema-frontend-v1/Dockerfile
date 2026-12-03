@@ -15,7 +15,7 @@ COPY . .
 RUN npm run build
 RUN npm prune --omit=dev
 
-# ── Runtime: next start (app demo fixture, không gọi backend/DB) ──
+# ── Runtime: next start ──────────────────────────────────────────
 FROM node:24-bookworm-slim AS runner
 WORKDIR /app
 ENV NODE_ENV=production \

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import { BrandLogo } from "@/components/layout/brand-logo";
 import { DesktopNavigation } from "./desktop-navigation";
 import { HeaderActions } from "./header-actions";
 
@@ -11,16 +11,9 @@ export function Header() {
         <Link
           href="/"
           className="mr-10 flex shrink-0 items-center"
-          aria-label="CGV"
+          aria-label="Cinema Star – Trang chủ"
         >
-          <Image
-            src="/images/cgvlogo.png"
-            alt="CGV"
-            width={78}
-            height={42}
-            loading="eager"
-            className="w-19.5 h-auto"
-          />
+          <BrandLogo />
         </Link>
         <DesktopNavigation />
         <HeaderActions />

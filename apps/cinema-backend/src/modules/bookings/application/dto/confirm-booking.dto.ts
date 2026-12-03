@@ -1,4 +1,4 @@
-import { IsArray, IsInt, IsOptional, IsString, ArrayMinSize, Min, IsEnum } from 'class-validator';
+import { IsArray, IsInt, IsOptional, ArrayMinSize, Min, IsEnum } from 'class-validator';
 import { OrderChannel } from '#modules/orders/domain/enums/order-channel.enum.js';
 
 export class ConfirmBookingDto {

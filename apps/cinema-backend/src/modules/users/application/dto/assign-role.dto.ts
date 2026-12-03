@@ -1,4 +1,4 @@
-import { IsString, IsOptional, IsNotEmpty, IsUUID } from 'class-validator';
+import { IsString, IsOptional, IsNotEmpty } from 'class-validator';
 
 export class AssignRoleDto {
   @IsNotEmpty({ message: 'Role ID is required.' })

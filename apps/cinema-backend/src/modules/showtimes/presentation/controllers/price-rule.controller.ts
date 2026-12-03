@@ -15,6 +15,7 @@ import { GetPriceRulesQueryDto } from '../../application/dto/get-price-rules-que
 import { CreatePriceRuleDto } from '../../application/dto/create-price-rule.dto.js';
 import { UpdatePriceRuleDto } from '../../application/dto/update-price-rule.dto.js';
 import { RequirePermissions } from '#src/common/decorators/permissions.decorator.js';
+import { Public } from '#src/common/decorators/public.decorator.js';
 import { ApiSuccessMessage } from '#src/common/decorators/api-message.decorator.js';
 
 @Controller('/price-rules')
@@ -22,9 +23,10 @@ export class PriceRuleController {
   constructor(private readonly priceRuleService: PriceRuleService) {}
 
   // 1. GET api/v1/price-rules - Lấy danh sách quy tắc giá
+  // Bảng giá là thông tin công khai: trang "Giá vé" của khách đọc từ đây
   @Get()
   @HttpCode(HttpStatus.OK)
-  @RequirePermissions('price_rule:view')
+  @Public()
   @ApiSuccessMessage('Lấy danh sách quy tắc giá thành công')
   async findAll(@Query() queryDto: GetPriceRulesQueryDto) {
     const { data, totalItems } = await this.priceRuleService.findAll(queryDto);

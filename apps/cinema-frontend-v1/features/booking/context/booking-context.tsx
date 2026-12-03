@@ -73,15 +73,14 @@ interface BookingContextType extends BookingState {
 }
 
 const DEFAULT_BOOKING_STATE: BookingState = {
-  movieTitle: "NGHỈ HÈ SỢ NGHỈ HƯU",
-  ageRating: "T13",
-  format: "2D LỒNG TIẾNG",
-  cinemaName: "CGV Satra Quận 6 (TP.HCM)",
-  cinemaAddress:
-    "Tầng 6, TTTM Satra Võ Văn Kiệt, 1466 Võ Văn Kiệt, Phường 1, Quận 6, TP.HCM",
-  showtime: "19:45",
-  date: "Thứ Ba, 25/08/2026",
-  hall: "04",
+  movieTitle: "",
+  ageRating: "",
+  format: "",
+  cinemaName: "",
+  cinemaAddress: "",
+  showtime: "",
+  date: "",
+  hall: "",
   showtimeId: "",
   selectedSeats: [],
   holdExpiries: {},

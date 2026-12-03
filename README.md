@@ -163,6 +163,15 @@ docker compose run --rm backend node -r dotenv/config dist/database/seeds/run-se
 | AI Agent     | [http://localhost:3002/health](http://localhost:3002/health) |
 | RedisInsight | [http://localhost:5540](http://localhost:5540)               |
 
+**Tài khoản mẫu** (tạo khi seed, mật khẩu chung `Admin123@Password`):
+
+| Email                                          | Vai trò                                     |
+| :--------------------------------------------- | :------------------------------------------ |
+| `admin@cinema.com`                             | Quản trị hệ thống (SUPER_ADMIN)             |
+| `manager@cinema.com`                           | Quản lý cụm rạp đầu tiên (CINEMA_MANAGER)   |
+| `staff@cinema.com`                             | Nhân viên cụm rạp đầu tiên (CINEMA_STAFF)   |
+| `khachhang1@cinema.com`, `khachhang2@cinema.com` | Khách hàng (CUSTOMER)                     |
+
 > **Email vé:** điền `MAIL_USER`, `MAIL_PASSWORD` trong `apps/cinema-backend/.env`. Với Gmail phải dùng **App Password** (tài khoản bật xác minh 2 bước). Sửa `.env` xong chạy `docker compose up -d backend` để container nhận cấu hình mới.
 
 ### Cách 2: Chạy từng ứng dụng
